@@ -25,7 +25,7 @@ export default function Page() {
     {
       role: "SDE Intern",
       company: "TechKareer",
-      duration: "Jul 2025 - Present · 1 mo",
+      duration: "Jul 2025 - Jan 2026 · 7 mos",
       location: "Remote",
       logo: "/tk_logo.png",
       description: "Engineered internal hiring tools with FastAPI to automate workflows, reducing manual intervention and accelerating candidate-company matching. Integrated LLM-powered modules to analyze candidate profiles, summarize skills, and generate technical insights for hiring pipelines.",
@@ -91,15 +91,31 @@ export default function Page() {
             variants={itemVariants}
           >
             <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-semibold">
-              CEO & Founder
+              Co-founder & CEO
             </span>
             <a 
-              href="https://zynvo.social" 
+              href="https://zynvosocial.com" 
               target="_blank" 
               rel="noopener noreferrer"
               className="text-lg font-bold hover:text-primary transition-colors"
             >
-              zynvo.social
+              zynvosocial.com
+            </a>
+          </motion.div>
+          <motion.div
+            className="flex items-center gap-2 mb-4 justify-center md:justify-start"
+            variants={itemVariants}
+          >
+            <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-semibold">
+              Founder
+            </span>
+            <a
+              href="https://www.loaddline.tech"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-lg font-bold hover:text-primary transition-colors"
+            >
+              loaddline.tech
             </a>
           </motion.div>
         </div>
@@ -138,6 +154,23 @@ export default function Page() {
           and play football
         </motion.p>
       </motion.div>
+
+      {/* Open Source Section */}
+      <section className="my-12">
+        <h2 className="text-2xl md:text-3xl font-bold mb-6 font-mono underline">Open Source</h2>
+        <p className="text-base md:text-lg leading-relaxed">
+          AI agent security challenges in{" "}
+          <a href="https://github.com/OWASP/wrongsecrets" target="_blank" rel="noopener noreferrer" className="font-bold underline">OWASP WrongSecrets</a>
+          , plus merged PRs in{" "}
+          <a href="https://github.com/OrchestratorInc/agent-orchestrator" target="_blank" rel="noopener noreferrer" className="font-bold underline">Agent Orchestrator</a>
+          ,{" "}
+          <a href="https://github.com/makeplane/plane" target="_blank" rel="noopener noreferrer" className="font-bold underline">Plane</a>
+          ,{" "}
+          <a href="https://github.com/mcp-use/mcp-use" target="_blank" rel="noopener noreferrer" className="font-bold underline">mcp-use</a>
+          {" "}and{" "}
+          <a href="https://github.com/modelence/modelence" target="_blank" rel="noopener noreferrer" className="font-bold underline">Modelence</a>.
+        </p>
+      </section>
 
       {/* Experience Section */}
       <section className="my-12">

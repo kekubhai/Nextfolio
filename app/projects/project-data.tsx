@@ -13,7 +13,7 @@ export const projects: Project[] = [
     title: "Zynvo.social",
     year: 2025,
     description: "College community platform for students with branch/semester-based feeds, study material uploads, upvoting, events management, and AI chat via Gemini. Built mobile-first for iOS and Android alongside the web experience. Integrated face-api.js for attendance and Clerk for authentication.",
-    url: "https://zynvo.social",
+    url: "https://zynvosocial.com",
     image: "/covers/zynvo-social.png",
     techStack: ["Next.js", "MongoDB", "Gemini API", "Clerk", "face-api.js", "Tailwind CSS"],
     category: ["web", "ai", "mobile"]
