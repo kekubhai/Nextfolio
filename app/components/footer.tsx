@@ -9,54 +9,56 @@ import {
   FaLinkedinIn,
 } from "react-icons/fa6";
 import { TbMailFilled } from "react-icons/tb";
-import { metaData, socialLinks } from "app/config";
+import { socialLinks } from "app/config";
 
 const YEAR = new Date().getFullYear();
 
-function SocialLink({ href, icon: Icon }) {
+function SocialLink({ href, icon: Icon, label }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
+      className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+    >
       <Icon />
     </a>
   );
 }
 
-function SocialLinks() {
-  return (
-    <div className=" bg-black  m-8 p-3  flex text-lg gap-3.5 float-right transition-opacity duration-300 hover:opacity-90">
-      <SocialLink href={socialLinks.twitter} icon={FaXTwitter} />
-      <SocialLink href={socialLinks.github} icon={FaGithub} />
-      <SocialLink href={socialLinks.instagram} icon={FaInstagram} />
-      <SocialLink href={socialLinks.linkedin} icon={FaLinkedinIn} />
-      <SocialLink href={'https://mail.google.com/mail/?view=cm&fs=1&to=anirbanghosh060@gmail.com&su=Hello&body=Hi%20Anirban,'} icon={TbMailFilled} />
-      <a href="/rss.xml" target="_self">
-        <FaRss />
-      </a>
-    </div>
-  );
-}
-
 export default function Footer() {
   return (
-    <small className="block lg:mt-24 mt-16 text-[#0e0d0d] dark:text-[#cec4c4]">
-      <time className="text-black dark:text-[#cec4c4]">© {YEAR}</time>{" "}
-      <a
-        className="underline text-black dark:text-white text-2xl"
-        href={socialLinks.twitter}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-    Kekubhai
-      </a>
-      <style jsx>{`
-        @media screen and (max-width: 480px) {
-          article {
-            padding-top: 2rem;
-            padding-bottom: 4rem;
-          }
-        }
-      `}</style>
-      <SocialLinks />
-    </small>
+    <footer className="mt-24 flex flex-col items-center justify-between gap-6 border-t border-border pt-8 sm:flex-row">
+      <small className="text-sm text-muted-foreground">
+        © {YEAR}{" "}
+        <a
+          className="font-medium text-foreground hover:text-primary"
+          href={socialLinks.twitter}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Kekubhai
+        </a>
+      </small>
+      <div className="flex gap-2 text-base">
+        <SocialLink href={socialLinks.twitter} icon={FaXTwitter} label="X" />
+        <SocialLink href={socialLinks.github} icon={FaGithub} label="GitHub" />
+        <SocialLink href={socialLinks.instagram} icon={FaInstagram} label="Instagram" />
+        <SocialLink href={socialLinks.linkedin} icon={FaLinkedinIn} label="LinkedIn" />
+        <SocialLink
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=anirbanghosh060@gmail.com&su=Hello&body=Hi%20Anirban,"
+          icon={TbMailFilled}
+          label="Email"
+        />
+        <a
+          href="/rss.xml"
+          aria-label="RSS"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary"
+        >
+          <FaRss />
+        </a>
+      </div>
+    </footer>
   );
 }

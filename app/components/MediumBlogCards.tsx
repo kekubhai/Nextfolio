@@ -91,9 +91,10 @@ const MediumBlogCards = () => {
   });
 
   return (
-    <section className="my-8">
+    <section className="pb-8">
+      <p className="eyebrow mb-3">Writing</p>
       <motion.h2 
-        className="text-3xl font-mono mb-6 underline"
+        className="page-title mb-8"
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
@@ -102,35 +103,29 @@ const MediumBlogCards = () => {
       </motion.h2>
 
       {/* Filter buttons with click handlers */}
-      <div className="flex space-x-4 mb-6">
-        <motion.button 
-          className={`px-3 py-1 rounded-full transition-colors duration-300 font-medium ${
-            activeFilter === "All" 
-              ? "bg-primary/10 text-primary" 
-              : "hover:bg-primary/10 text-foreground/70"
-          }`}
+      <div className="mb-8 flex gap-1.5" role="group" aria-label="Filter articles">
+        <motion.button
+          className="filter-btn"
+          data-active={activeFilter === "All"}
+          aria-pressed={activeFilter === "All"}
           onClick={() => setActiveFilter("All")}
           whileTap={{ scale: 0.95 }}
         >
           All
         </motion.button>
-        <motion.button 
-          className={`px-3 py-1 rounded-full transition-colors duration-300 font-medium ${
-            activeFilter === "Medium" 
-              ? "bg-primary/10 text-primary" 
-              : "hover:bg-primary/10 text-foreground/70"
-          }`}
+        <motion.button
+          className="filter-btn"
+          data-active={activeFilter === "Medium"}
+          aria-pressed={activeFilter === "Medium"}
           onClick={() => setActiveFilter("Medium")}
           whileTap={{ scale: 0.95 }}
         >
           Medium
         </motion.button>
-        <motion.button 
-          className={`px-3 py-1 rounded-full transition-colors duration-300 font-medium ${
-            activeFilter === "Notion" 
-              ? "bg-primary/10 text-primary" 
-              : "hover:bg-primary/10 text-foreground/70"
-          }`}
+        <motion.button
+          className="filter-btn"
+          data-active={activeFilter === "Notion"}
+          aria-pressed={activeFilter === "Notion"}
           onClick={() => setActiveFilter("Notion")}
           whileTap={{ scale: 0.95 }}
         >
@@ -139,7 +134,7 @@ const MediumBlogCards = () => {
       </div>
       
       <motion.div 
-        className="grid grid-cols-1 gap-6 md:grid-cols-2"
+        className="grid grid-cols-1 gap-5 md:grid-cols-2"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -151,30 +146,26 @@ const MediumBlogCards = () => {
             href={post.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="base-card rounded-lg overflow-hidden hover:shadow-lg transition-all duration-300"
+            className="card card-hover group block overflow-hidden"
             variants={itemVariants}
-            whileHover={{ 
-              scale: 1.03,
-              boxShadow: "0 10px 25px -5px rgba(209,162,9,0.4)"
-            }}
-            whileTap={{ scale: 0.98 }}
+            whileTap={{ scale: 0.99 }}
           >
             <div className="p-6">
-              <div className="mb-4 overflow-hidden rounded-md">
-                <div className="relative h-48 w-full">
-                  <div className="absolute inset-0 bg-gradient-to-br from-amber-400/20 to-amber-700/20" />
-                  <div className="flex items-center justify-center h-full text-4xl font-bold text-amber-700/50">
+              <div className="mb-5 overflow-hidden rounded-xl border border-border">
+                <div className="relative h-40 w-full">
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-[hsl(var(--glow-b)/0.15)]" />
+                  <div className="flex items-center justify-center h-full text-5xl font-semibold text-primary/50">
                     {post.title.charAt(0)}
                   </div>
                 </div>
               </div>
               
-              <h3 className="text-xl font-bold mb-2 font-mono">{post.title}</h3>
-              <p className="text-muted-foreground mb-4 line-clamp-3">{post.description}</p>
+              <h3 className="mb-2 text-xl font-semibold tracking-tight">{post.title}</h3>
+              <p className="mb-5 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{post.description}</p>
               
               <div className="flex justify-between items-center mt-auto">
-                <span className="text-sm text-muted-foreground">{post.date}</span>
-                <span className="text-primary font-medium">
+                <span className="font-mono text-xs text-muted-foreground">{post.date}</span>
+                <span className="text-sm font-medium text-primary">
                   Read on {post.source} →
                 </span>
               </div>

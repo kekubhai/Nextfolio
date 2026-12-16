@@ -113,8 +113,8 @@ module.exports = {
     },
     extend: {
       colors: {
-        "base": "#D14309",
-        "base-border": "rgba(209,67,9,0.2)",
+        "brand": "#D14309",
+        "brand-border": "rgba(209,67,9,0.2)",
         "transparent-white": "rgba(255, 255, 255, 0.08)",
         transparent: "transparent",
         border: "hsl(var(--border))",
@@ -158,6 +158,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ["var(--font-sans)", ...fontFamily.sans],
+        mono: ["var(--font-mono)", ...fontFamily.mono],
       },
       keyframes: {
         pulse: {
