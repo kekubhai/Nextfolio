@@ -35,20 +35,21 @@ export default function ContributionsPage() {
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="py-8"
+      className="pb-8"
     >
-      <motion.h1 className="text-4xl font-mono mb-8 underline" variants={itemVariants}>
+      <motion.p className="eyebrow mb-3" variants={itemVariants}>Open Source</motion.p>
+      <motion.h1 className="page-title mb-4" variants={itemVariants}>
         Open Source Contributions
       </motion.h1>
 
-      <motion.p className="mb-4 text-muted-foreground" variants={itemVariants}>
+      <motion.p className="mb-10 max-w-2xl text-lg text-muted-foreground" variants={itemVariants}>
         Pull requests I've sent to projects I don't maintain — {contributions.length} so far
         across {repos.length} repositories ({mergedCount} merged, {openCount} open).
       </motion.p>
 
       {/* Repo summary cards */}
       <motion.div
-        className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10"
+        className="mb-12 grid grid-cols-1 gap-4 sm:grid-cols-2"
         variants={itemVariants}
       >
         {repos.map((repoKey) => {
@@ -60,11 +61,11 @@ export default function ContributionsPage() {
               href={meta.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="base-card rounded-lg p-4 block transition-transform hover:scale-[1.02]"
+              className="card card-hover block p-5"
             >
               <div className="flex items-center justify-between mb-1">
-                <h2 className="font-mono font-bold">{meta.label}</h2>
-                <span className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">
+                <h2 className="font-semibold tracking-tight">{meta.label}</h2>
+                <span className="chip-accent">
                   {count} PR{count === 1 ? "" : "s"}
                 </span>
               </div>
@@ -75,7 +76,7 @@ export default function ContributionsPage() {
       </motion.div>
 
       {/* Filters */}
-      <div className="flex flex-wrap gap-3 mb-10">
+      <div className="mb-8 flex flex-wrap gap-1.5" role="group" aria-label="Filter by repository">
         <FilterButton
           label="All"
           isActive={activeFilter === "all"}
@@ -93,7 +94,7 @@ export default function ContributionsPage() {
 
       {/* PR list */}
       <motion.div
-        className="flex flex-col gap-5"
+        className="flex flex-col gap-4"
         key={activeFilter}
         variants={containerVariants}
       >
@@ -125,11 +126,10 @@ const FilterButton = ({
   onClick: () => void;
 }) => (
   <motion.button
-    className={`px-3 py-1.5 rounded-full transition-colors duration-300 font-medium text-sm ${
-      isActive ? "bg-primary/10 text-primary" : "hover:bg-primary/10 text-foreground/70"
-    }`}
+    className="filter-btn"
+    data-active={isActive}
+    aria-pressed={isActive}
     onClick={onClick}
-    whileHover={{ scale: 1.05 }}
     whileTap={{ scale: 0.95 }}
   >
     {label}
@@ -137,9 +137,9 @@ const FilterButton = ({
 );
 
 const statusStyles: Record<Contribution["status"], string> = {
-  merged: "bg-emerald-500/10 text-emerald-500",
-  open: "bg-amber-500/10 text-amber-500",
-  closed: "bg-neutral-500/10 text-neutral-500",
+  merged: "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+  open: "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  closed: "border-neutral-500/30 bg-neutral-500/10 text-neutral-500",
 };
 
 const ContributionCard = ({ contribution }: { contribution: Contribution }) => {
@@ -150,25 +150,21 @@ const ContributionCard = ({ contribution }: { contribution: Contribution }) => {
 
   return (
     <motion.div
-      className="base-card rounded-lg p-6"
+      className="card card-hover p-6"
       variants={itemVariants}
-      whileHover={{
-        scale: 1.01,
-        boxShadow: "0 10px 25px -5px rgba(209,162,9,0.25)",
-      }}
     >
       <div className="flex items-start justify-between gap-3 mb-2">
-        <h3 className="text-lg font-bold font-mono leading-snug">
+        <h3 className="text-lg font-semibold leading-snug tracking-tight">
           {contribution.title}
         </h3>
         <span
-          className={`shrink-0 text-xs px-2 py-1 rounded-full capitalize ${statusStyles[contribution.status]}`}
+          className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize ${statusStyles[contribution.status]}`}
         >
           {contribution.status}
         </span>
       </div>
 
-      <div className="text-sm text-muted-foreground mb-3">
+      <div className="mb-3 font-mono text-xs text-muted-foreground">
         <a
           href={contribution.repoUrl}
           target="_blank"
@@ -187,25 +183,20 @@ const ContributionCard = ({ contribution }: { contribution: Contribution }) => {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-2">
           {contribution.techStack.map((tech) => (
-            <span
-              key={tech}
-              className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full"
-            >
+            <span key={tech} className="chip">
               {tech}
             </span>
           ))}
         </div>
 
-        <motion.a
+        <a
           href={contribution.prUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center font-medium text-primary text-sm shrink-0"
-          whileHover={{ x: 3 }}
-          whileTap={{ scale: 0.97 }}
+          className="link-arrow shrink-0"
         >
-          View PR <span className="ml-1">→</span>
-        </motion.a>
+          View PR <span>→</span>
+        </a>
       </div>
     </motion.div>
   );

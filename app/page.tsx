@@ -48,201 +48,183 @@ export default function Page() {
     },
   ];
 
+  const skillGroups = [
+    { title: "Languages", items: ["JavaScript", "Python", "C/C++", "SQL", "Go", "Solidity", "TypeScript"] },
+    { title: "Frameworks & Libraries", items: ["React", "Next.js", "Streamlit", "Fiber", "FastAPI", "Pandas", "NumPy", "PyTorch"] },
+    { title: "AI/LLM Tools", items: ["Hugging Face", "LangChain", "LangGraph", "CrewAI", "AutoGen", "OpenAI", "Gemini", "Gradio"] },
+    { title: "Databases & Tools", items: ["MongoDB", "Supabase", "SQLite3", "NeonDB", "Upstash", "ChromaDB", "Docker", "AWS", "Git"] },
+  ];
+
+  const ossLinks = [
+    { name: "Agent Orchestrator", href: "https://github.com/OrchestratorInc/agent-orchestrator" },
+    { name: "Plane", href: "https://github.com/makeplane/plane" },
+    { name: "mcp-use", href: "https://github.com/mcp-use/mcp-use" },
+    { name: "Modelence", href: "https://github.com/modelence/modelence" },
+  ];
+
   return (
-    <motion.section
-      initial="hidden"
-      animate="visible"
-      variants={containerVariants}
-      className="max-w-full"
-    >
-      <div className="flex flex-col md:flex-row items-center md:items-start gap-6 mb-8">
-        <motion.a
-          className="block shrink-0"
-          href={socialLinks.twitter}
-          target="_blank"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.98 }}
-          transition={{ type: "spring", stiffness: 400, damping: 17 }}
-        >
-          <div className="relative w-32 h-32 md:w-40 md:h-40 lg:w-48 lg:h-48 overflow-hidden rounded-full ring-2 ring-primary/40">
-            <Image
-              src="/newpfp1.png"
-              alt="Profile photo"
-              className="grayscale hover:grayscale-0 transition-all duration-500 object-cover"
-              fill
-              sizes="(max-width: 768px) 128px, (max-width: 1024px) 160px, 192px"
-              priority
-            />
-          </div>
-        </motion.a>
-        
-        <div className="text-center md:text-left">
-          <motion.h3 className="font-mono text-3xl md:text-4xl lg:text-5xl mb-2 underline">
+    <motion.div initial="hidden" animate="visible" variants={containerVariants}>
+      {/* Hero */}
+      <section className="grid items-center gap-10 md:grid-cols-[1fr_auto]">
+        <div>
+          <motion.p variants={itemVariants} className="eyebrow mb-5">
             Know Me
-          </motion.h3>
+          </motion.p>
           <motion.h1
-            className="text-xl md:text-2xl font-mono mb-2"
             variants={itemVariants}
+            className="text-5xl font-semibold leading-[1.05] tracking-tight md:text-7xl"
           >
-            Hey there! I'm Anirban
+            Hey there! I'm <span className="text-gradient">Anirban</span>
           </motion.h1>
-          <motion.div 
-            className="flex items-center gap-2 mb-4 justify-center md:justify-start"
-            variants={itemVariants}
-          >
-            <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-semibold">
-              Co-founder & CEO
-            </span>
-            <a 
-              href="https://zynvosocial.com" 
-              target="_blank" 
+
+          <motion.div variants={itemVariants} className="mt-8 flex flex-col gap-3">
+            <a
+              href="https://zynvosocial.com"
+              target="_blank"
               rel="noopener noreferrer"
-              className="text-lg font-bold hover:text-primary transition-colors"
+              className="card card-hover flex w-fit items-center gap-3 px-4 py-3"
             >
-              zynvosocial.com
+              <span className="chip-accent">Co-founder & CEO</span>
+              <span className="font-semibold">zynvosocial.com</span>
+              <span className="text-muted-foreground">↗</span>
             </a>
-          </motion.div>
-          <motion.div
-            className="flex items-center gap-2 mb-4 justify-center md:justify-start"
-            variants={itemVariants}
-          >
-            <span className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-semibold">
-              Founder
-            </span>
             <a
               href="https://www.loaddline.tech"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-lg font-bold hover:text-primary transition-colors"
+              className="card card-hover flex w-fit items-center gap-3 px-4 py-3"
             >
-              loaddline.tech
+              <span className="chip-accent">Founder</span>
+              <span className="font-semibold">loaddline.tech</span>
+              <span className="text-muted-foreground">↗</span>
             </a>
           </motion.div>
         </div>
-      </div>
 
+        <motion.a
+          className="mx-auto block shrink-0 md:mx-0"
+          variants={itemVariants}
+          href={socialLinks.twitter}
+          target="_blank"
+          rel="noopener noreferrer"
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.98 }}
+          transition={{ type: "spring", stiffness: 400, damping: 17 }}
+        >
+          <div className="relative h-44 w-44 overflow-hidden rounded-[2rem] border border-border p-1.5 shadow-[0_0_60px_-15px_hsl(var(--primary)/0.5)] md:h-56 md:w-56">
+            <div className="relative h-full w-full overflow-hidden rounded-[1.5rem]">
+              <Image
+                src="/newpfp1.png"
+                alt="Profile photo"
+                className="object-cover grayscale transition-all duration-500 hover:grayscale-0"
+                fill
+                sizes="(max-width: 768px) 176px, 224px"
+                priority
+              />
+            </div>
+          </div>
+        </motion.a>
+      </section>
+
+      {/* Bio */}
       <motion.div
-        className="prose prose-neutral dark:prose-invert max-w-full"
         variants={containerVariants}
+        className="mt-14 grid gap-4 md:grid-cols-3"
       >
-        <motion.p variants={itemVariants} className="text-lg md:text-xl lg:text-2xl font-mono mb-4">
-          I build and ship and do it again and again 
-        </motion.p>
-        
-        <motion.p variants={itemVariants} className="text-lg md:text-xl lg:text-2xl font-mono mb-4">
-          I learn, compete, execute and stay humble 
-          <motion.a
-            target="_blank"
-            href="https://github.com/kekubhai"
-            whileHover={{ color: "#3182CE", scale: 1.03 }}
-            transition={{ duration: 0.2 }}
-          >
-          </motion.a>
-        </motion.p>
-        
-        <motion.p variants={itemVariants} className="text-lg md:text-xl lg:text-2xl font-mono mb-4">
-          I watch cinema{" "}
-          <motion.a
-            href={socialLinks.instagram}
-            target="_blank"
-            className="px-2 py-1 text-green-500 hover:text-primary/80 font-bold bg-black rounded" 
-            whileHover={{ scale: 1.03 }}
-            transition={{ duration: 0.2 }}
-          >
-            make content
-          </motion.a>{" "}
-          and play football
-        </motion.p>
+        <motion.div variants={itemVariants} className="card p-6">
+          <p className="text-lg font-medium leading-snug">
+            I build and ship and do it again and again
+          </p>
+        </motion.div>
+        <motion.div variants={itemVariants} className="card p-6">
+          <p className="text-lg font-medium leading-snug">
+            I learn, compete, execute and stay humble
+          </p>
+        </motion.div>
+        <motion.div variants={itemVariants} className="card p-6">
+          <p className="text-lg font-medium leading-snug">
+            I watch cinema{" "}
+            <motion.a
+              href={socialLinks.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md bg-primary/10 px-1.5 py-0.5 text-primary"
+              whileHover={{ scale: 1.03 }}
+              transition={{ duration: 0.2 }}
+            >
+              make content
+            </motion.a>{" "}
+            and play football
+          </p>
+        </motion.div>
       </motion.div>
 
       {/* Open Source Section */}
-      <section className="my-12">
-        <h2 className="text-2xl md:text-3xl font-bold mb-6 font-mono underline">Open Source</h2>
-        <p className="text-base md:text-lg leading-relaxed">
-          AI agent security challenges in{" "}
-          <a href="https://github.com/OWASP/wrongsecrets" target="_blank" rel="noopener noreferrer" className="font-bold underline">OWASP WrongSecrets</a>
-          , plus merged PRs in{" "}
-          <a href="https://github.com/OrchestratorInc/agent-orchestrator" target="_blank" rel="noopener noreferrer" className="font-bold underline">Agent Orchestrator</a>
-          ,{" "}
-          <a href="https://github.com/makeplane/plane" target="_blank" rel="noopener noreferrer" className="font-bold underline">Plane</a>
-          ,{" "}
-          <a href="https://github.com/mcp-use/mcp-use" target="_blank" rel="noopener noreferrer" className="font-bold underline">mcp-use</a>
-          {" "}and{" "}
-          <a href="https://github.com/modelence/modelence" target="_blank" rel="noopener noreferrer" className="font-bold underline">Modelence</a>.
-        </p>
+      <section className="mt-24">
+        <h2 className="section-title mb-6">Open Source</h2>
+        <div className="card p-6 md:p-8">
+          <p className="text-base leading-relaxed md:text-lg">
+            AI agent security challenges in{" "}
+            <a href="https://github.com/OWASP/wrongsecrets" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">OWASP WrongSecrets</a>
+            , plus merged PRs in{" "}
+            <a href={ossLinks[0].href} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">Agent Orchestrator</a>
+            ,{" "}
+            <a href={ossLinks[1].href} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">Plane</a>
+            ,{" "}
+            <a href={ossLinks[2].href} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">mcp-use</a>
+            {" "}and{" "}
+            <a href={ossLinks[3].href} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">Modelence</a>.
+          </p>
+        </div>
       </section>
 
       {/* Experience Section */}
-      <section className="my-12">
-        <h2 className="text-2xl md:text-3xl font-bold mb-6 font-mono underline">Experience</h2>
-        <div className="flex flex-col gap-8">
+      <section className="mt-24">
+        <h2 className="section-title mb-8">Experience</h2>
+        <div className="relative flex flex-col gap-5 border-l border-border pl-6 md:pl-8">
           {experiences.map((exp, idx) => (
-            <div key={idx} className="flex flex-col md:flex-row items-start gap-4 bg-white/10 dark:bg-black/20 rounded-2xl p-8 shadow-md">
-              <div className="w-full">
-                <div className="font-extrabold text-xl md:text-2xl mb-1">{exp.role}</div>
-                <div className="font-bold text-lg md:text-xl text-primary font-mono mb-1">{exp.company}</div>
-                <div className="font-semibold text-base text-muted-foreground mb-1">{exp.duration}</div>
-                <div className="font-semibold text-base text-muted-foreground mb-3">{exp.location}</div>
-                {exp.description && (
-                  <div className="text-sm md:text-base text-gray-300 leading-relaxed">
-                    {exp.description}
-                  </div>
-                )}
+            <motion.div
+              key={idx}
+              variants={itemVariants}
+              className="card card-hover relative p-6 md:p-7"
+            >
+              <span className="absolute -left-[31px] top-8 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-background md:-left-[39px]" />
+              <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between">
+                <h3 className="text-xl font-semibold tracking-tight">{exp.role}</h3>
+                <span className="font-mono text-xs text-muted-foreground">{exp.duration}</span>
               </div>
-            </div>
+              <div className="mt-1 flex flex-wrap items-center gap-2">
+                <span className="font-medium text-primary">{exp.company}</span>
+                <span className="chip">{exp.location}</span>
+              </div>
+              {exp.description && (
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
+                  {exp.description}
+                </p>
+              )}
+            </motion.div>
           ))}
         </div>
       </section>
 
       {/* Skills Section */}
-      <section className="my-12">
-        <h2 className="text-2xl md:text-3xl font-bold mb-6 font-mono underline">Skills</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <motion.div variants={itemVariants} className="bg-white/10 dark:bg-black/20 rounded-2xl p-6">
-            <h3 className="font-bold text-lg mb-3 text-primary">Languages</h3>
-            <div className="flex flex-wrap gap-2">
-              {["JavaScript", "Python", "C/C++", "SQL", "Go", "Solidity", "TypeScript"].map((lang) => (
-                <span key={lang} className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-semibold">
-                  {lang}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="bg-white/10 dark:bg-black/20 rounded-2xl p-6">
-            <h3 className="font-bold text-lg mb-3 text-primary">Frameworks & Libraries</h3>
-            <div className="flex flex-wrap gap-2">
-              {["React", "Next.js", "Streamlit", "Fiber", "FastAPI", "Pandas", "NumPy", "PyTorch"].map((fw) => (
-                <span key={fw} className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-semibold">
-                  {fw}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="bg-white/10 dark:bg-black/20 rounded-2xl p-6">
-            <h3 className="font-bold text-lg mb-3 text-primary">AI/LLM Tools</h3>
-            <div className="flex flex-wrap gap-2">
-              {["Hugging Face", "LangChain", "LangGraph", "CrewAI", "AutoGen", "OpenAI", "Gemini", "Gradio"].map((tool) => (
-                <span key={tool} className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-semibold">
-                  {tool}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-
-          <motion.div variants={itemVariants} className="bg-white/10 dark:bg-black/20 rounded-2xl p-6">
-            <h3 className="font-bold text-lg mb-3 text-primary">Databases & Tools</h3>
-            <div className="flex flex-wrap gap-2">
-              {["MongoDB", "Supabase", "SQLite3", "NeonDB", "Upstash", "ChromaDB", "Docker", "AWS", "Git"].map((db) => (
-                <span key={db} className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-semibold">
-                  {db}
-                </span>
-              ))}
-            </div>
-          </motion.div>
+      <section className="mt-24">
+        <h2 className="section-title mb-8">Skills</h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {skillGroups.map((group) => (
+            <motion.div key={group.title} variants={itemVariants} className="card p-6">
+              <h3 className="eyebrow mb-4">{group.title}</h3>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span key={item} className="chip-accent">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </section>
-    </motion.section>
+    </motion.div>
   );
 }
