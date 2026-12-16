@@ -14,7 +14,7 @@ export const projects: Project[] = [
     year: 2025,
     description: "College community platform for students with branch/semester-based feeds, study material uploads, upvoting, events management, and AI chat via Gemini. Built mobile-first for iOS and Android alongside the web experience. Integrated face-api.js for attendance and Clerk for authentication.",
     url: "https://zynvosocial.com",
-    image: "/covers/zynvo-social.png",
+    image: "/projects/zynvo-social.jpg",
     techStack: ["Next.js", "MongoDB", "Gemini API", "Clerk", "face-api.js", "Tailwind CSS"],
     category: ["web", "ai", "mobile"]
   },
@@ -23,7 +23,7 @@ export const projects: Project[] = [
     year: 2026,
     description: "Open-source system design simulator: build an architecture from real cloud services (Cloudflare, AWS, GCP), define a workload in user-level terms, and run a deterministic discrete-event simulation under load and failure to see latency, cost, and the actual bottleneck before shipping.",
     url: "https://github.com/kekubhai/Loadline",
-    image: "/covers/loadline.png",
+    image: "/projects/loadline.png",
     techStack: ["Go", "Next.js", "TypeScript", "Discrete-Event Simulation"],
     category: ["web", "other"]
   },
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     year: 2026,
     description: "AI job-application assistant: a Chrome extension that autofills Greenhouse and Workday applications from one master profile, paired with a Next.js web app for managing that profile and matching it against job posts.",
     url: "https://github.com/kekubhai/jobber-hopper",
-    image: "/covers/jobber-hopper.png",
+    image: "/projects/jobber-hopper.png",
     techStack: ["Next.js", "Chrome Extension", "TypeScript", "Supabase", "OpenRouter API"],
     category: ["ai", "web", "other"]
   },
@@ -41,7 +41,7 @@ export const projects: Project[] = [
     year: 2026,
     description: "Agent-driven video production studio — drop in raw footage, describe the video you want, and a coding agent inspects, plans, edits, renders and validates it using FFmpeg and Remotion underneath.",
     url: "https://github.com/kekubhai/reeledits",
-    image: "/covers/reeledits.png",
+    image: "/projects/reeledits.png",
     techStack: ["FFmpeg", "Remotion", "Node.js", "TypeScript", "Whisper"],
     category: ["ai", "other"]
   },
@@ -50,7 +50,7 @@ export const projects: Project[] = [
     year: 2026,
     description: "Verification-backed marketplace for AI agents with on-chain reputation, staking, and cross-chain compatibility across EVM chains and Solana, so agents can bid on work and get paid only once it's independently verified.",
     url: "https://github.com/kekubhai/a2a",
-    image: "/covers/a2a-protocol.png",
+    image: "/projects/a2a-protocol.png",
     techStack: ["Solidity", "Rust", "TypeScript", "Solana", "Wormhole"],
     category: ["blockchain", "ai"]
   },
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     year: 2026,
     description: "AI-powered multi-tenant SaaS platform that audits websites for AI/LLM readiness — crawling and scoring structure, accessibility and structured data, then generating actionable recommendations through Temporal-powered workflows.",
     url: "https://github.com/kekubhai/genvora",
-    image: "/covers/genvora.png",
+    image: "/projects/genvora.png",
     techStack: ["Next.js", "NestJS", "Cloudflare Workers", "Temporal", "PostHog"],
     category: ["ai", "web"]
   },
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     year: 2026,
     description: "Autonomous multi-agent RAG system for querying a private document collection entirely offline — a planner, retriever and summarizer agent pipeline built with LangGraph over a local LLM, no cloud calls involved.",
     url: "https://github.com/kekubhai/cognigraph",
-    image: "/covers/cognigraph.png",
+    image: "/projects/cognigraph.png",
     techStack: ["Python", "LangGraph", "LangChain", "ChromaDB"],
     category: ["ai"]
   },
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     year: 2026,
     description: "Solana program for a multi-approver USDC vault — deposits, configurable approval thresholds, and payout execution all enforced on-chain with Anchor, built for teams that need shared control over treasury disbursements.",
     url: "https://github.com/kekubhai/flowdren",
-    image: "/covers/flowdren.png",
+    image: "/projects/flowdren.png",
     techStack: ["Rust", "Anchor", "Solana", "SPL Token"],
     category: ["blockchain"]
   },
@@ -113,7 +113,7 @@ export const projects: Project[] = [
     year: 2025,
     description: "Web-based wallet to simplify managing digital assets securely and efficiently. Designed to make transactions smooth, reliable, and user-friendly.",
     url: "https://orbitx-ecru.vercel.app/",
-    image:'/orbitx.png',
+    image: "/projects/orbit-x.jpg",
     techStack: ["React", "Next.js", "Blockchain", "TypeScript", "Tailwind CSS"],
     category: ["blockchain"]
   },
@@ -122,7 +122,7 @@ export const projects: Project[] = [
     year: 2024,
     description: "Mobile based platform which optimized web socket implementation for real time stock data and trading.",
     url: "https://github.com/kekubhai/calibrate-o1",
-    image: "https://ik.imagekit.io/4q9e0khee/ChatGPT%20Image%20Apr%2027,%202025,%2011_39_57%20AM.png?updatedAt=1745734348514",
+    image: "/projects/calibrate-01.png",
     techStack: ["React Native", "Golang", "WebSocket", "Expo", "Trading API"],
     category: ["mobile"]
   },
@@ -131,7 +131,7 @@ export const projects: Project[] = [
     year: 2024,
     description: "Web-based platform that allows users to create and manage their own agents. Provides a user-friendly interface for creating agents, setting parameters, and monitoring performance.",
     url: "https://github.com/kekubhai/agents1",
-    image: "https://ik.imagekit.io/4q9e0khee/ChatGPT%20Image%20Apr%2027,%202025,%2012_13_10%20PM.png?updatedAt=1745736226745",
+    image: "/projects/agent-01.png",
     techStack: ["React", "Next.js", "Puppeteer", "Web Scraping", "Node.js"],
     category: ["ai", "other"]
   },
@@ -140,7 +140,7 @@ export const projects: Project[] = [
     year: 2024,
     description: "Platform to make sharing and discovering valuable resources within communities simple and efficient. Designed to foster collaboration and connect users with information they need.",
     url: "https://linkroom-livid.vercel.app/",
-    image: "/linkroom.png",
+    image: "/projects/linkroom.jpg",
     techStack: ["Next.js", "React", "Solana", "Blockchain", "Tailwind CSS"],
     category: ["blockchain"]
   },
@@ -149,7 +149,7 @@ export const projects: Project[] = [
     year: 2023,
     description: "Platform to make efficient decisions for selection of colleges. Helps users make choices based on different parameters, financial-aid, scores and more.",
     url: "https://kakshya-kul.vercel.app/",
-    image: "/kakshyakul.png",
+    image: "/projects/kakshya-kul.jpg",
     techStack: ["React", "Next.js", "AI", "Educational API", "Tailwind CSS"],
     category: ["ai"]
   },
@@ -158,7 +158,7 @@ export const projects: Project[] = [
     year: 2023,
     description: "A basic frontend website gift for my girlfriend on her birthday. Created to brush up my skills and make her feel special with anime themes and shared memories.",
     url: "https://her-birthday25.vercel.app/",
-    image: "/herbirthday.png",
+    image: "/projects/her-birthday25.jpg",
     techStack: ["React", "Next.js", "Animation", "CSS", "Love"],
     category: ["web"]
   },
@@ -167,7 +167,7 @@ export const projects: Project[] = [
     year: 2023,
     description: "AI-driven image recognition to monitor plant health. Detects diseases, pests, and nutrient deficiencies in real-time, providing actionable insights to maintain healthy plants.",
     url: "https://github.com/kekubhai/greenlens-ai",
-    image: "/greenlensai.png",
+    image: "/projects/green-lens-ai.png",
     techStack: ["React", "Next.js", "Computer Vision", "TensorFlow", "Plant Database"],
     category: ["ai"]
   },
@@ -176,7 +176,7 @@ export const projects: Project[] = [
     year: 2023,
     description: "Expense Tracker and Budgeting App designed to help users manage their finances effectively. Provides features for tracking expenses, setting budgets, and generating financial reports.",
     url: "https://github.com/kekubhai/duoshop",
-    image:'/duoshop.jpg',
+    image: "/projects/duoshop.png",
     techStack: ["Expo", "React-Native", "NativeWind", "TypeScript", "Neondb", "Nodejs", "Express"],
     category: ["mobile"]
   },
@@ -185,7 +185,7 @@ export const projects: Project[] = [
     year: 2025,
     description: "No-code automation platform to automate tasks and media activities on Drive, Discord, Slack and Notion.",
     url: "https://github.com/kekubhai/autonode",
-    image: "/autonode.png",
+    image: "/projects/autonode.png",
     techStack: ["TypeScript", "Automation", "Ngrok", "Twilio", "Bun", "Prisma"],
     category: ["other", "web"]
   },
@@ -194,7 +194,7 @@ export const projects: Project[] = [
     year: 2025,
     description: "Tool to receive hiring notifications from Telegram, LinkedIn and X (developer-based) onto your WhatsApp number.",
     url: "https://github.com/kekubhai/lessgo",
-    image: "/lessgo.png",
+    image: "/projects/lessgo.png",
     techStack: ["Python", "Selenium", "Pandas", "AsyncIO", "PyWhatKit"],
     category: ["other"]
   },
@@ -203,7 +203,7 @@ export const projects: Project[] = [
     year: 2025,
     description: "Data analysis and extraction tool for processing and organizing large datasets.",
     url: "https://github.com/kekubhai/Data-Forage",
-    image: "/dataforage.png",
+    image: "/projects/data-forage.png",
     techStack: ["Python", "Data Analysis", "Pandas", "Visualization"],
     category: ["other", "ai"]
   },
@@ -212,7 +212,7 @@ export const projects: Project[] = [
     year: 2025,
     description: "Lightweight and efficient backend server implementation using Go with API endpoints.",
     url: "https://github.com/kekubhai/go-server",
-    image: "/calibrate.png",
+    image: "/projects/go-server.png",
     techStack: ["Go", "API", "Backend", "Server"],
     category: ["other"]
   },
@@ -230,7 +230,7 @@ export const projects: Project[] = [
     year: 2025,
     description: "AI-based expense tracker and budget builder mobile app. Built with React Native, it leverages PyTorch for AI, Express/Node.js for backend, MongoDB and Prisma for data, and Clerk for authentication.",
     url: "https://github.com/debonir-projects/Zentry",
-    image: "/covers/zentry.png",
+    image: "/projects/zentry.png",
     techStack: [
       "React Native",
       "PyTorch",
@@ -247,7 +247,7 @@ export const projects: Project[] = [
     year: 2025,
     description: "AceprepAI is an AI-powered web platform designed to help students prepare for competitive exams with personalized quizzes, instant feedback, and community-driven resources.",
     url: "https://github.com/kekubhai/AceprepAI",
-    image: "/aceprepai.png", // Add an image named aceprepai.png to your public folder for best results
+    image: "/projects/aceprepai.png",
     techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "MongoDB", "OpenAI API", "AI"],
     category: ["ai", "web"]
   },
@@ -256,7 +256,7 @@ export const projects: Project[] = [
     year: 2025,
     description: "Faultiz is a machine learning platform for fault detection and predictive maintenance, leveraging advanced ML models to identify anomalies and prevent failures in industrial systems.",
     url: "https://github.com/kekubhai/Faultiz",
-    image: "/Faultiz.png", // Add an image named Faultiz.png to your public folder for best results
+    image: "/projects/faultiz.png",
     techStack: ["Python", "Machine Learning", "Scikit-learn", "Pandas", "NumPy", "Flask", "AI"],
     category: ["ai"]
   },
@@ -265,7 +265,7 @@ export const projects: Project[] = [
     year: 2025,
     description: "IMDA (Intelligent Medical Data Analysis) is a machine learning platform for analyzing and predicting medical data trends, enabling smarter healthcare decisions with advanced ML models and data visualization.",
     url: "https://github.com/kekubhai/IMDA",
-    image: "/imda.png", // Add an image named imda.png to your public folder for best results
+    image: "/projects/imda.png",
     techStack: ["Python", "Machine Learning", "Pandas", "NumPy", "Matplotlib", "Scikit-learn", "AI", "Healthcare"],
     category: ["ai"]
   },
