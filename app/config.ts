@@ -10,7 +10,7 @@ export const metaData = {
 export const socialLinks = {
   twitter: "https://x.com/onirbanhere",
   github: "https://github.com/kekubhai",
-  instagram: "https://www.instagram.com/onirbannn/",
+  instagram: "https://www.instagram.com/anir_labs/",
   linkedin: "https://www.linkedin.com/in/anirban-ghosh010/",
   email: "mailto:anirbanghosh060@gmail.com",
 };
