@@ -1,6 +1,8 @@
 import "./global.css";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
+import "@fontsource-variable/bricolage-grotesque/wdth.css";
+import "@fontsource/instrument-serif/400-italic.css";
 import type { Metadata } from "next";
 import { Navbar } from "./components/nav";
 import { Analytics } from "@vercel/analytics/react";
@@ -8,6 +10,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Footer from "./components/footer";
 import { ThemeProvider } from "./components/theme-switch";
 import { metaData } from "./config";
+import { EasterEggs } from "./components/easter-eggs";
 
 export const metadata: Metadata = {
   metadataBase: new URL(metaData.baseUrl),
@@ -45,8 +48,6 @@ export const metadata: Metadata = {
   },
 };
 
-const cx = (...classes) => classes.filter(Boolean).join(" ");
-
 export default function RootLayout({
   children,
 }: {
@@ -81,14 +82,20 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="site-bg" aria-hidden="true" />
-          <main className="mx-auto flex min-h-screen w-full max-w-5xl min-w-0 flex-col px-5 pb-16 pt-4 sm:px-8">
-            <Navbar />
+          <a
+            href="#content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+          >
+            Skip to content
+          </a>
+          <Navbar />
+          <main id="content" className="flex min-h-screen w-full min-w-0 flex-col">
             {children}
-            <Footer />
-            <Analytics />
-            <SpeedInsights />
           </main>
+          <Footer />
+          <EasterEggs />
+          <Analytics />
+          <SpeedInsights />
         </ThemeProvider>
       </body>
     </html>

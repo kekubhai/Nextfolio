@@ -1,10 +1,8 @@
-'use client'
-import { motion } from "framer-motion";
-import Link from "next/link";
-import Image from "next/image";
-import { useState } from "react";
+"use client";
 
-// Define the blog post data structure
+import { useState } from "react";
+import { WordRise } from "./reveal";
+
 type BlogPost = {
   title: string;
   description: string;
@@ -14,7 +12,6 @@ type BlogPost = {
   image?: string;
 };
 
-// Type for filter options
 type FilterOption = "All" | "Medium" | "Notion";
 
 // Combined data from Medium and Notion
@@ -26,7 +23,7 @@ const blogPosts: BlogPost[] = [
     date: "Apr 30, 2023",
     url: "https://medium.com/@anirbanghosh060/websockets-in-golang-explained-to-you-like-a-10-year-old-b5dee1623b5e",
     source: "Medium",
-    image: "/images/websockets.png"
+    image: "/images/websockets.png",
   },
   {
     title: "Why should you use TRPC in your typescript Project?",
@@ -34,9 +31,9 @@ const blogPosts: BlogPost[] = [
     date: "Jan 23, 2023",
     url: "https://medium.com/@anirbanghosh060/why-should-you-use-trpc-in-your-typescript-project-3f3f15e13657",
     source: "Medium",
-    image: "/images/trpc.png"
+    image: "/images/trpc.png",
   },
-  
+
   // Notion articles
   {
     title: "Solana CLI Guide",
@@ -44,7 +41,7 @@ const blogPosts: BlogPost[] = [
     date: "2023",
     url: "https://spiritual-motorcycle-e35.notion.site/Solana-Cli-1392088ba6ae8019b7ead0854e0f0e80",
     source: "Notion",
-    image: "/images/solana.png"
+    image: "/images/solana.png",
   },
   {
     title: "DSA Article",
@@ -52,7 +49,7 @@ const blogPosts: BlogPost[] = [
     date: "2023",
     url: "https://spiritual-motorcycle-e35.notion.site/DSA-Article-15e2088ba6ae80708aa3e2b3b704372b",
     source: "Notion",
-    image: "/images/dsa.png"
+    image: "/images/dsa.png",
   },
   {
     title: "AWS Starter Kit",
@@ -60,130 +57,72 @@ const blogPosts: BlogPost[] = [
     date: "2023",
     url: "https://spiritual-motorcycle-e35.notion.site/AWS-starter-Kit-15c2088ba6ae80ee850fe24e1403850c",
     source: "Notion",
-    image: "/images/aws.png"
-  }
+    image: "/images/aws.png",
+  },
 ];
 
+const badge: Record<BlogPost["source"], string> = {
+  Medium: "bg-lime",
+  Notion: "bg-bubble",
+};
+
 const MediumBlogCards = () => {
-  // State to track the current filter
   const [activeFilter, setActiveFilter] = useState<FilterOption>("All");
-  
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 },
-  };
-
-  // Filter the blog posts based on the active filter
-  const filteredPosts = blogPosts.filter(post => {
-    if (activeFilter === "All") return true;
-    return post.source === activeFilter;
-  });
+  const filteredPosts = blogPosts.filter((post) => activeFilter === "All" || post.source === activeFilter);
 
   return (
-    <section className="pb-8">
-      <p className="eyebrow mb-3">Writing</p>
-      <motion.h2 
-        className="page-title mb-8"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-      >
-        Articles & Guides
-      </motion.h2>
+    <section className="wrap pb-8 pt-32 md:pt-44">
+      <p className="eyebrow mb-4">Writing</p>
+      <h1 className="display text-[18vw] leading-[0.82] md:text-[11rem]">
+        <WordRise text="Articles &" />{" "}
+        <span className="serif font-normal text-tomato">
+          <WordRise text="guides" delay={0.12} />{" "}
+        </span>
+      </h1>
 
-      {/* Filter buttons with click handlers */}
-      <div className="mb-8 flex gap-1.5" role="group" aria-label="Filter articles">
-        <motion.button
-          className="filter-btn"
-          data-active={activeFilter === "All"}
-          aria-pressed={activeFilter === "All"}
-          onClick={() => setActiveFilter("All")}
-          whileTap={{ scale: 0.95 }}
-        >
-          All
-        </motion.button>
-        <motion.button
-          className="filter-btn"
-          data-active={activeFilter === "Medium"}
-          aria-pressed={activeFilter === "Medium"}
-          onClick={() => setActiveFilter("Medium")}
-          whileTap={{ scale: 0.95 }}
-        >
-          Medium
-        </motion.button>
-        <motion.button
-          className="filter-btn"
-          data-active={activeFilter === "Notion"}
-          aria-pressed={activeFilter === "Notion"}
-          onClick={() => setActiveFilter("Notion")}
-          whileTap={{ scale: 0.95 }}
-        >
-          Notion
-        </motion.button>
-      </div>
-      
-      <motion.div 
-        className="grid grid-cols-1 gap-5 md:grid-cols-2"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        key={activeFilter} // Re-trigger animation when filter changes
-      >
-        {filteredPosts.map((post, index) => (
-          <motion.a
-            key={index}
-            href={post.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="card card-hover group block overflow-hidden"
-            variants={itemVariants}
-            whileTap={{ scale: 0.99 }}
+      <div className="mb-6 mt-14 flex gap-1.5" role="group" aria-label="Filter articles">
+        {(["All", "Medium", "Notion"] as FilterOption[]).map((f) => (
+          <button
+            key={f}
+            type="button"
+            className="pill-btn"
+            data-active={activeFilter === f}
+            aria-pressed={activeFilter === f}
+            onClick={() => setActiveFilter(f)}
           >
-            <div className="p-6">
-              <div className="mb-5 overflow-hidden rounded-xl border border-border">
-                <div className="relative h-40 w-full">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-[hsl(var(--glow-b)/0.15)]" />
-                  <div className="flex items-center justify-center h-full text-5xl font-semibold text-primary/50">
-                    {post.title.charAt(0)}
-                  </div>
-                </div>
-              </div>
-              
-              <h3 className="mb-2 text-xl font-semibold tracking-tight">{post.title}</h3>
-              <p className="mb-5 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{post.description}</p>
-              
-              <div className="flex justify-between items-center mt-auto">
-                <span className="font-mono text-xs text-muted-foreground">{post.date}</span>
-                <span className="text-sm font-medium text-primary">
-                  Read on {post.source} →
-                </span>
-              </div>
-            </div>
-          </motion.a>
+            {f}
+          </button>
         ))}
-      </motion.div>
-      
-      {/* Show message when no posts match the filter */}
-      {filteredPosts.length === 0 && (
-        <motion.div 
-          className="text-center py-12 text-muted-foreground"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-        >
-          No {activeFilter} articles found.
-        </motion.div>
-      )}
+      </div>
+
+      <ol key={activeFilter} className="border-t-2 border-ink">
+        {filteredPosts.map((post) => (
+          <li key={post.url} className="border-b-2 border-ink">
+            <a
+              href={post.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group grid gap-3 py-7 transition-colors hover:bg-ink hover:text-paper md:grid-cols-[8rem_1fr_auto] md:items-baseline md:gap-8 md:px-3"
+            >
+              <span className="font-mono text-xs text-ink-soft group-hover:text-paper/60">{post.date}</span>
+              <span>
+                <span className="block font-display text-3xl font-extrabold leading-[1] tracking-tight transition-transform duration-500 group-hover:translate-x-2 md:text-5xl">
+                  {post.title}
+                </span>
+                <span className="mt-3 block max-w-2xl text-ink-soft group-hover:text-paper/70">{post.description}</span>
+              </span>
+              <span className="flex items-center gap-3">
+                <span className={`rounded-full border-2 border-ink px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[hsl(24_18%_8%)] ${badge[post.source]}`}>
+                  {post.source}
+                </span>
+                <span className="text-xl transition-transform duration-300 group-hover:-rotate-45">→</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+
+      {filteredPosts.length === 0 && <p className="py-12 text-center text-ink-soft">No {activeFilter} articles found.</p>}
     </section>
   );
 };

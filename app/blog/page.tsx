@@ -1,36 +1,11 @@
-'use client'
-import Image from "next/image";
-import { socialLinks } from "app/config";
-import { motion } from "framer-motion";
+import type { Metadata } from "next";
 import MediumBlogCards from "app/components/MediumBlogCards";
 
+export const metadata: Metadata = {
+  title: "Writing",
+  description: "Articles and guides by Anirban on Go, TypeScript, Solana, DSA and AWS.",
+};
+
 export default function Page() {
-  // Variants for staggered animations
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 },
-  };
-
-  return (
-    <motion.section
-      initial="hidden"
-      animate="visible"
-      variants={containerVariants}
-    >
-     
-      
-      {/* Add the Medium Blog Cards component */}
-      <MediumBlogCards />
-    </motion.section>
-  );
+  return <MediumBlogCards />;
 }

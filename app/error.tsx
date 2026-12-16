@@ -14,8 +14,10 @@ export default function Error({
   }, [error]);
 
   return (
-    <div>
-      <p>Oops! Something went wrong... maybe try refreshing?</p>
-    </div>
+    <section className="wrap flex min-h-[70vh] flex-col justify-center pt-32">
+      <h1 className="display text-6xl md:text-8xl">Build failed 💥</h1>
+      <p className="mt-4 text-lg text-ink-soft">Oops! Something went wrong... maybe try refreshing?</p>
+      <button type="button" onClick={reset} className="sticker mt-8 w-fit bg-lime">↻ Try again</button>
+    </section>
   );
 }

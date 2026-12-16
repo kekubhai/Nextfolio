@@ -64,7 +64,7 @@ export default async function Blog({ params }) {
   }
 
   return (
-    <section>
+    <section className="wrap max-w-3xl pb-8 pt-32 md:pt-44">
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -87,15 +87,15 @@ export default async function Blog({ params }) {
           }),
         }}
       />
-      <h1 className="title mb-3 font-medium text-2xl">
+      <h1 className="display mb-3 text-5xl md:text-7xl">
         {post.metadata.title}
       </h1>
       <div className="flex justify-between items-center mt-2 mb-8 text-medium">
-        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+        <p className="font-mono text-xs uppercase tracking-wider text-ink-soft">
           {formatDate(post.metadata.publishedAt)}
         </p>
       </div>
-      <article className="prose prose-quoteless prose-neutral dark:prose-invert">
+      <article className="prose prose-lg prose-quoteless max-w-none">
         <CustomMDX source={post.content} />
       </article>
     </section>

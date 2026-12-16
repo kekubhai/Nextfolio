@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function Photos() {
   return (
-    <section>
-      <h1 className="page-title mb-8">Photos</h1>
+    <section className="wrap pb-8 pt-32 md:pt-44">
+      <h1 className="display mb-8 text-[18vw] leading-[0.82] md:text-[11rem]">Photos</h1>
       <ImageGrid
         columns={3}
         images={[
