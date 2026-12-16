@@ -1,203 +1,159 @@
 "use client";
-import { motion } from "framer-motion";
+
 import { useState } from "react";
 import { contributions, repoMeta, Contribution } from "./contribution-data";
+import { Reveal, WordRise } from "app/components/reveal";
 
 type RepoFilter = "all" | keyof typeof repoMeta;
 
+const repoColors = ["bg-lime", "bg-bubble", "bg-sun", "bg-tomato"];
+
+const statusStyle: Record<Contribution["status"], string> = {
+  merged: "bg-lime text-[hsl(24_18%_8%)]",
+  open: "bg-sun text-[hsl(24_18%_8%)]",
+  closed: "bg-paper-2 text-ink-soft",
+};
+
 export default function ContributionsPage() {
   const [activeFilter, setActiveFilter] = useState<RepoFilter>("all");
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.12 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 },
-  };
-
   const repos = Object.keys(repoMeta) as (keyof typeof repoMeta)[];
 
-  const filtered = contributions.filter((c) =>
-    activeFilter === "all" ? true : c.repo === activeFilter
-  );
-
+  const filtered = contributions.filter((c) => (activeFilter === "all" ? true : c.repo === activeFilter));
   const mergedCount = contributions.filter((c) => c.status === "merged").length;
   const openCount = contributions.filter((c) => c.status === "open").length;
 
   return (
-    <motion.section
-      initial="hidden"
-      animate="visible"
-      variants={containerVariants}
-      className="pb-8"
-    >
-      <motion.p className="eyebrow mb-3" variants={itemVariants}>Open Source</motion.p>
-      <motion.h1 className="page-title mb-4" variants={itemVariants}>
-        Open Source Contributions
-      </motion.h1>
+    <section className="wrap pb-8 pt-32 md:pt-44">
+      <p className="eyebrow mb-4">Open Source Contributions</p>
+      <h1 className="display text-[18vw] leading-[0.82] md:text-[11rem]">
+        <WordRise text="Merge" />{" "}
+        <span className="serif font-normal text-tomato">
+          <WordRise text="log" delay={0.1} />{" "}
+        </span>
+      </h1>
 
-      <motion.p className="mb-10 max-w-2xl text-lg text-muted-foreground" variants={itemVariants}>
-        Pull requests I've sent to projects I don't maintain — {contributions.length} so far
-        across {repos.length} repositories ({mergedCount} merged, {openCount} open).
-      </motion.p>
+      <p className="mt-8 max-w-2xl text-lg text-ink-soft md:text-xl">
+        Pull requests I&rsquo;ve sent to projects I don&rsquo;t maintain &mdash; {contributions.length} so far across{" "}
+        {repos.length} repositories ({mergedCount} merged, {openCount} open).
+      </p>
 
-      {/* Repo summary cards */}
-      <motion.div
-        className="mb-12 grid grid-cols-1 gap-4 sm:grid-cols-2"
-        variants={itemVariants}
-      >
-        {repos.map((repoKey) => {
+      {/* stats strip */}
+      <div className="mt-12 grid grid-cols-3 border-y-2 border-ink">
+        {[
+          { n: contributions.length, l: "pull requests" },
+          { n: mergedCount, l: "merged" },
+          { n: openCount, l: "in review" },
+        ].map((s, i) => (
+          <div key={s.l} className={`py-6 ${i > 0 ? "border-l-2 border-ink pl-4 md:pl-8" : ""}`}>
+            <p className="display text-6xl md:text-8xl">{s.n}</p>
+            <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-ink-soft">{s.l}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* repos */}
+      <ul className="mt-16">
+        {repos.map((repoKey, i) => {
           const meta = repoMeta[repoKey];
           const count = contributions.filter((c) => c.repo === repoKey).length;
           return (
-            <a
-              key={repoKey}
-              href={meta.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="card card-hover block p-5"
-            >
-              <div className="flex items-center justify-between mb-1">
-                <h2 className="font-semibold tracking-tight">{meta.label}</h2>
-                <span className="chip-accent">
-                  {count} PR{count === 1 ? "" : "s"}
+            <li key={repoKey} className="border-b-2 border-ink first:border-t-2">
+              <a
+                href={meta.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group grid items-center gap-3 py-6 transition-colors hover:bg-ink hover:text-paper md:grid-cols-[auto_1fr_minmax(0,26rem)_auto] md:gap-8 md:px-3"
+              >
+                <span className={`grid h-12 w-12 place-items-center rounded-full border-2 border-ink font-display text-lg font-extrabold text-[hsl(24_18%_8%)] ${repoColors[i % repoColors.length]}`}>
+                  {count}
                 </span>
-              </div>
-              <p className="text-sm text-muted-foreground">{meta.blurb}</p>
-            </a>
+                <span className="display text-4xl md:text-6xl">{meta.label}</span>
+                <span className="text-sm leading-relaxed text-ink-soft group-hover:text-paper/70">{meta.blurb}</span>
+                <span className="font-mono text-xs">
+                  {count} PR{count === 1 ? "" : "s"} ↗
+                </span>
+              </a>
+            </li>
           );
         })}
-      </motion.div>
+      </ul>
 
-      {/* Filters */}
-      <div className="mb-8 flex flex-wrap gap-1.5" role="group" aria-label="Filter by repository">
-        <FilterButton
-          label="All"
-          isActive={activeFilter === "all"}
-          onClick={() => setActiveFilter("all")}
-        />
+      {/* filters */}
+      <div
+        className="sticky top-20 z-30 -mx-2 mb-6 mt-20 flex flex-wrap gap-1.5 rounded-full bg-paper/80 p-2 backdrop-blur-md"
+        role="group"
+        aria-label="Filter by repository"
+      >
+        <button type="button" className="pill-btn" data-active={activeFilter === "all"} aria-pressed={activeFilter === "all"} onClick={() => setActiveFilter("all")}>
+          All
+        </button>
         {repos.map((repoKey) => (
-          <FilterButton
+          <button
             key={repoKey}
-            label={repoMeta[repoKey].label}
-            isActive={activeFilter === repoKey}
+            type="button"
+            className="pill-btn"
+            data-active={activeFilter === repoKey}
+            aria-pressed={activeFilter === repoKey}
             onClick={() => setActiveFilter(repoKey)}
-          />
+          >
+            {repoMeta[repoKey].label}
+          </button>
         ))}
       </div>
 
-      {/* PR list */}
-      <motion.div
-        className="flex flex-col gap-4"
-        key={activeFilter}
-        variants={containerVariants}
-      >
-        {filtered.map((c) => (
-          <ContributionCard key={c.prUrl} contribution={c} />
+      {/* PR log */}
+      <ol key={activeFilter} className="relative">
+        {filtered.map((c, i) => (
+          <Reveal as="li" key={c.prUrl} delay={Math.min(i, 6) * 0.04} y={16}>
+            <details className="group border-b-2 border-ink first:border-t-2 open:bg-paper-2">
+              <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-start gap-x-4 gap-y-2 py-6 md:grid-cols-[9rem_1fr_auto] md:px-3 [&::-webkit-details-marker]:hidden">
+                <span className="col-span-2 flex items-center gap-2 font-mono text-xs text-ink-soft md:col-span-1 md:pt-2">
+                  <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${statusStyle[c.status]}`}>
+                    {c.status}
+                  </span>
+                  #{c.prNumber}
+                </span>
+                <span>
+                  <span className="block font-display text-xl font-bold leading-snug tracking-tight md:text-3xl">{c.title}</span>
+                  <span className="mt-1 block font-mono text-xs text-ink-soft">{c.repo}</span>
+                  <span className="mt-3 block text-ink/85">{c.summary}</span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="mt-1 grid h-9 w-9 place-items-center rounded-full border-2 border-ink text-lg transition-transform duration-300 group-open:rotate-45 group-open:bg-ink group-open:text-paper"
+                >
+                  +
+                </span>
+              </summary>
+              <div className="pb-8 md:grid md:grid-cols-[9rem_1fr_auto] md:px-3">
+                <div className="md:col-start-2">
+                  <p className="max-w-3xl leading-relaxed text-ink-soft">{c.details}</p>
+                  <div className="mt-5 flex flex-wrap items-center gap-2">
+                    {c.techStack.map((t) => (
+                      <span key={t} className="pill">
+                        {t}
+                      </span>
+                    ))}
+                    <a
+                      href={c.prUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-auto inline-flex items-center gap-2 rounded-full border-2 border-ink bg-ink px-4 py-1.5 text-sm font-semibold text-paper transition-colors hover:bg-tomato hover:text-[hsl(24_18%_8%)]"
+                    >
+                      View PR ↗
+                    </a>
+                    <a href={c.repoUrl} target="_blank" rel="noopener noreferrer" className="pill !text-ink hover:!border-ink">
+                      Repo ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </Reveal>
         ))}
-      </motion.div>
+      </ol>
 
-      {filtered.length === 0 && (
-        <motion.div
-          className="text-center py-12 text-muted-foreground"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-        >
-          No contributions found here.
-        </motion.div>
-      )}
-    </motion.section>
+      {filtered.length === 0 && <p className="py-12 text-center text-ink-soft">No contributions found here.</p>}
+    </section>
   );
 }
-
-const FilterButton = ({
-  label,
-  isActive,
-  onClick,
-}: {
-  label: string;
-  isActive: boolean;
-  onClick: () => void;
-}) => (
-  <motion.button
-    className="filter-btn"
-    data-active={isActive}
-    aria-pressed={isActive}
-    onClick={onClick}
-    whileTap={{ scale: 0.95 }}
-  >
-    {label}
-  </motion.button>
-);
-
-const statusStyles: Record<Contribution["status"], string> = {
-  merged: "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-  open: "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400",
-  closed: "border-neutral-500/30 bg-neutral-500/10 text-neutral-500",
-};
-
-const ContributionCard = ({ contribution }: { contribution: Contribution }) => {
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 },
-  };
-
-  return (
-    <motion.div
-      className="card card-hover p-6"
-      variants={itemVariants}
-    >
-      <div className="flex items-start justify-between gap-3 mb-2">
-        <h3 className="text-lg font-semibold leading-snug tracking-tight">
-          {contribution.title}
-        </h3>
-        <span
-          className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize ${statusStyles[contribution.status]}`}
-        >
-          {contribution.status}
-        </span>
-      </div>
-
-      <div className="mb-3 font-mono text-xs text-muted-foreground">
-        <a
-          href={contribution.repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:text-primary transition-colors"
-        >
-          {contribution.repo}
-        </a>
-        {" · "}
-        <span>PR #{contribution.prNumber}</span>
-      </div>
-
-      <p className="mb-3 text-foreground/90">{contribution.summary}</p>
-      <p className="mb-4 text-sm text-muted-foreground">{contribution.details}</p>
-
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
-          {contribution.techStack.map((tech) => (
-            <span key={tech} className="chip">
-              {tech}
-            </span>
-          ))}
-        </div>
-
-        <a
-          href={contribution.prUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link-arrow shrink-0"
-        >
-          View PR <span>→</span>
-        </a>
-      </div>
-    </motion.div>
-  );
-};

@@ -69,7 +69,7 @@ export const ThemeSwitch: React.FC = () => {
   if (!mounted) {
     return (
       <FaCircleHalfStroke
-        className="h-[15px] w-[15px] text-foreground"
+        className="mx-2 h-[15px] w-[15px] text-ink"
         aria-hidden="true"
       />
     );
@@ -80,7 +80,7 @@ export const ThemeSwitch: React.FC = () => {
       id="theme-toggle"
       aria-label={`${currentTheme} mode`}
       onClick={toggleTheme}
-      className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-secondary"
+      className="flex h-8 w-8 items-center justify-center rounded-full transition-colors hover:bg-ink/10"
     >
       <FaCircleHalfStroke
         className={`h-[15px] w-[15px] ${
