@@ -96,14 +96,14 @@ export function WorkList({ projects, startIndex = 1 }: { projects: Project[]; st
               animate={{ opacity: 1, scale: 1, rotate: TILTS[active % TILTS.length] }}
               exit={{ opacity: 0, scale: 0.7 }}
               transition={{ type: "spring", stiffness: 380, damping: 26 }}
-              className="absolute -left-[150px] -top-[210px] h-[200px] w-[300px] overflow-hidden rounded-2xl border-2 border-ink bg-paper-2"
+              className="absolute -left-[160px] -top-[200px] h-[180px] w-[320px] overflow-hidden rounded-2xl border-2 border-ink bg-paper-2"
               style={{ boxShadow: "8px 8px 0 hsl(var(--ink))" }}
             >
               <Image
                 src={projects[active].image || "/covers/placeholder.png"}
                 alt=""
                 fill
-                sizes="300px"
+                sizes="320px"
                 className="object-cover"
               />
             </motion.div>
