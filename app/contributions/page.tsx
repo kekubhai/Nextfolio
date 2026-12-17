@@ -16,7 +16,8 @@ const statusStyle: Record<Contribution["status"], string> = {
 
 export default function ContributionsPage() {
   const [activeFilter, setActiveFilter] = useState<RepoFilter>("all");
-  const repos = Object.keys(repoMeta) as (keyof typeof repoMeta)[];
+  const prCount = (repo: string) => contributions.filter((c) => c.repo === repo).length;
+  const repos = (Object.keys(repoMeta) as (keyof typeof repoMeta)[]).sort((a, b) => prCount(b) - prCount(a));
 
   const filtered = contributions.filter((c) => (activeFilter === "all" ? true : c.repo === activeFilter));
   const mergedCount = contributions.filter((c) => c.status === "merged").length;
@@ -80,23 +81,24 @@ export default function ContributionsPage() {
 
       {/* filters */}
       <div
-        className="sticky top-20 z-30 -mx-2 mb-6 mt-20 flex flex-wrap gap-1.5 rounded-full bg-paper/80 p-2 backdrop-blur-md"
+        className="sticky top-20 z-30 -mx-2 mb-6 mt-20 flex gap-1.5 overflow-x-auto whitespace-nowrap rounded-full bg-paper/80 p-2 backdrop-blur-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         role="group"
         aria-label="Filter by repository"
       >
-        <button type="button" className="pill-btn" data-active={activeFilter === "all"} aria-pressed={activeFilter === "all"} onClick={() => setActiveFilter("all")}>
+        <button type="button" className="pill-btn shrink-0" data-active={activeFilter === "all"} aria-pressed={activeFilter === "all"} onClick={() => setActiveFilter("all")}>
           All
         </button>
         {repos.map((repoKey) => (
           <button
             key={repoKey}
             type="button"
-            className="pill-btn"
+            className="pill-btn shrink-0"
             data-active={activeFilter === repoKey}
             aria-pressed={activeFilter === repoKey}
             onClick={() => setActiveFilter(repoKey)}
           >
             {repoMeta[repoKey].label}
+            <sup className="ml-1 font-mono text-[10px] opacity-60">{prCount(repoKey)}</sup>
           </button>
         ))}
       </div>
