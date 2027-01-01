@@ -52,6 +52,77 @@ export const contributions: Contribution[] = [
     techStack: ["Java", "Spring Boot"],
   },
 
+  // --- openfoodfacts/openfoodfacts-python ---
+  {
+    title: "fix(ocr): send a timeout when fetching OCR results",
+    repo: "openfoodfacts/openfoodfacts-python",
+    repoUrl: "https://github.com/openfoodfacts/openfoodfacts-python",
+    prNumber: 635,
+    prUrl: "https://github.com/openfoodfacts/openfoodfacts-python/pull/635",
+    status: "merged",
+    summary:
+      "Stopped OCR calls from hanging forever when a server stalls.",
+    details:
+      "OCRResult.from_url and run_ocr_on_image_batch sent their requests with no timeout. Both now take a timeout parameter: 10s by default for fetching results, like the SDK's other helpers, and 60s for the Google Cloud Vision batch request, which only answers once the whole batch is done. Against a server that never answers, from_url now returns after about 10s instead of blocking. Fixes #633.",
+    techStack: ["Python", "requests", "pytest"],
+  },
+  {
+    title: "fix(ocr): raise when an image URL cannot be downloaded",
+    repo: "openfoodfacts/openfoodfacts-python",
+    repoUrl: "https://github.com/openfoodfacts/openfoodfacts-python",
+    prNumber: 636,
+    prUrl: "https://github.com/openfoodfacts/openfoodfacts-python/pull/636",
+    status: "merged",
+    summary:
+      "Stopped the OCR batch from sending a 404 error page to Google Cloud Vision as if it were an image.",
+    details:
+      "get_base64_from_image encoded the body of HTTP error responses. It now downloads through get_asset_from_url, which raises AssetLoadingException on HTTP errors and sends a timeout, and one image that can't be downloaded fails the batch before anything reaches the Vision API. Fixes #634.",
+    techStack: ["Python", "Google Cloud Vision", "pytest"],
+  },
+
+  // --- capawesome-team/capacitor-plugins ---
+  {
+    title: "feat(live-update): log copied and downloaded file counts of delta updates",
+    repo: "capawesome-team/capacitor-plugins",
+    repoUrl: "https://github.com/capawesome-team/capacitor-plugins",
+    prNumber: 1376,
+    prUrl: "https://github.com/capawesome-team/capacitor-plugins/pull/1376",
+    status: "merged",
+    summary:
+      "Made the Live Update plugin log how much of a delta update it copied and how much it downloaded.",
+    details:
+      "On Android and iOS, a delta update now logs how many unchanged files it copied from the current bundle and how many files it downloads, so developers can see what an update actually cost. Tested on an Android emulator and an iOS simulator. Closes #612.",
+    techStack: ["Java", "Swift", "Capacitor"],
+  },
+
+  // --- boostctrl/ctrlcenter ---
+  {
+    title: "Keep the password form open when Escape dismisses “Confirm it’s you”",
+    repo: "boostctrl/ctrlcenter",
+    repoUrl: "https://github.com/boostctrl/ctrlcenter",
+    prNumber: 1288,
+    prUrl: "https://github.com/boostctrl/ctrlcenter/pull/1288",
+    status: "merged",
+    summary:
+      "Fixed Escape on the re-authentication dialog wiping the half-filled change-password form.",
+    details:
+      "Escape now behaves like Cancel in the confirmation dialog: it's handled during capture while a confirmation is pending, so the password form underneath keeps what was typed, and a second Escape still closes the form. A regression test covers all three steps. Closes #865.",
+    techStack: ["TypeScript", "React", "Vitest"],
+  },
+  {
+    title: "Say which part of a theme config.yaml misspells",
+    repo: "boostctrl/ctrlcenter",
+    repoUrl: "https://github.com/boostctrl/ctrlcenter",
+    prNumber: 1293,
+    prUrl: "https://github.com/boostctrl/ctrlcenter/pull/1293",
+    status: "merged",
+    summary:
+      "Made theme typos in config.yaml visible instead of silently falling back to the default.",
+    details:
+      "A misspelled design, scene, font, density, status color or wallpaper still falls back safely, but Overview and the log now name the setting that's wrong and list the values that work, for the default theme and the themes gallery. Closes #1286.",
+    techStack: ["TypeScript", "YAML"],
+  },
+
   // --- OrchestratorInc/agent-orchestrator ---
   {
     title: "Feat/multi reviewer support",
@@ -640,7 +711,7 @@ export const contributions: Contribution[] = [
     repoUrl: "https://github.com/othorai/othor-ai",
     prNumber: 277,
     prUrl: "https://github.com/othorai/othor-ai/pull/277",
-    status: "open",
+    status: "merged",
     summary:
       "Made the demo explain where the Morning Brief is, instead of leaving people waiting for an email.",
     details:
@@ -666,7 +737,7 @@ export const contributions: Contribution[] = [
     repoUrl: "https://github.com/othorai/othor-ai",
     prNumber: 229,
     prUrl: "https://github.com/othorai/othor-ai/pull/229",
-    status: "open",
+    status: "merged",
     summary:
       "Fixed public CI failing on a test that needs the enterprise package.",
     details:
@@ -679,7 +750,7 @@ export const contributions: Contribution[] = [
     repoUrl: "https://github.com/othorai/othor-ai",
     prNumber: 228,
     prUrl: "https://github.com/othorai/othor-ai/pull/228",
-    status: "open",
+    status: "merged",
     summary:
       "Made the sample databases seed on native Windows.",
     details:
@@ -854,6 +925,24 @@ export const repoMeta: Record<
     url: "https://github.com/OWASP/wrongsecrets",
     blurb:
       "A deliberately vulnerable Java/Spring Boot app used to teach developers, in a CTF format, how secrets end up leaking.",
+  },
+  "openfoodfacts/openfoodfacts-python": {
+    label: "Open Food Facts",
+    url: "https://github.com/openfoodfacts/openfoodfacts-python",
+    blurb:
+      "The official Python SDK for Open Food Facts, the open database of food products from around the world.",
+  },
+  "capawesome-team/capacitor-plugins": {
+    label: "Capawesome Capacitor Plugins",
+    url: "https://github.com/capawesome-team/capacitor-plugins",
+    blurb:
+      "Open-source Capacitor plugins for iOS, Android and web apps, including Live Update for shipping app bundles over the air.",
+  },
+  "boostctrl/ctrlcenter": {
+    label: "CtrlCenter",
+    url: "https://github.com/boostctrl/ctrlcenter",
+    blurb:
+      "A self-hosted control room for a home lab: every app and service on one board.",
   },
   "OrchestratorInc/agent-orchestrator": {
     label: "Agent Orchestrator",

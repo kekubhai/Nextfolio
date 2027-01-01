@@ -28,6 +28,15 @@ export const projects: Project[] = [
     category: ["web", "other"]
   },
   {
+    title: "Saathi",
+    year: 2026,
+    description: "Voice assistant for Android that gets everyday phone tasks done in Hindi, Bengali and English. Say \"Mummy ko call lagao\" and it prepares the call, reminder, WhatsApp message or app to open, while you stay in control. Talks over any app from a persistent notch, streams AI replies, and uses Sarvam's Saaras, Bulbul and Sarvam 105B models. My Sarvam Year-End Hackathon entry, with a landing page and APKs built in the cloud.",
+    url: "https://github.com/kekubhai/saathi",
+    image: "/projects/saathi.png",
+    techStack: ["Expo", "Kotlin", "Go", "Sarvam AI", "TypeScript"],
+    category: ["ai", "mobile"]
+  },
+  {
     title: "Jobber Hopper",
     year: 2026,
     description: "AI job-application assistant: a Chrome extension that autofills Greenhouse and Workday applications from one master profile, paired with a Next.js web app for managing that profile and matching it against job posts.",
