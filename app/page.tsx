@@ -56,6 +56,7 @@ const ossLinks = [
   { name: "Plane", href: "https://github.com/makeplane/plane" },
   { name: "mcp-use", href: "https://github.com/mcp-use/mcp-use" },
   { name: "Modelence", href: "https://github.com/modelence/modelence" },
+  { name: "Open Food Facts", href: "https://github.com/openfoodfacts/openfoodfacts-python" },
 ];
 
 const selected = projects.slice(0, 6);
